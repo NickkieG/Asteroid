@@ -1,6 +1,6 @@
 from player import Player
 import pygame
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH, PLAYER_RADIUS, LINE_WIDTH
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH, PLAYER_RADIUS, LINE_WIDTH,PLAYER_SPEED
 from logger import log_state
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
