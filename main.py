@@ -1,3 +1,5 @@
+from asteroidfield import AsteroidField
+from asteroid import Asteroid
 from player import Player
 import pygame
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH, PLAYER_RADIUS, LINE_WIDTH,PLAYER_SPEED
@@ -12,9 +14,14 @@ def main():
     dt = 0.0
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
+    asteroids = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+
+    AsteroidField.containers = (updatable)
+    Asteroid.containers = (asteroids, updatable, drawable)
     Player.containers = (updatable, drawable)
+    asteroidfield = AsteroidField()
     player = Player(x, y)
     while True:
         log_state()
